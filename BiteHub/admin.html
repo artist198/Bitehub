@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BiteHub Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="admin-page">
+  <header class="admin-head"><a class="brand" href="index.html"><span
+        class="brand-icon">🍛</span><span><b>Bite<span>Hub</b><small>Admin Panel</small></span></a>
+    <div><button id="toggleCanteen" class="add">Toggle Canteen</button> <a href="index.html" class="admin-link">Back to App</a></div>
+  </header>
+  <main>
+    <div class="heading">
+      <div>
+        <h1>Admin Dashboard</h1>
+        <p>Manage users, food, orders and analytics.</p>
+      </div>
+    </div>
+    <section class="admin-box">
+      <h2>Manage Faculty</h2>
+      <p>Admin can only create faculty accounts.</p>
+      <form id="createFacultyForm" class="admin-form">
+        <input id="facName" placeholder="Faculty name" required>
+        <input id="facEmail" type="email" placeholder="Faculty email" required>
+        <input id="facPass" type="password" placeholder="Password" required>
+        <button class="add">Create Faculty</button>
+      </form>
+      <h3>Faculty List</h3>
+      <div id="facultyList"></div>
+    </section>
+    <section class="special-admin admin-box">
+      <div class="special-admin-copy">
+        <p class="eyebrow">HOMEPAGE FEATURE</p>
+        <h2>Today's Special</h2>
+        <p>Choose the food item that appears in the special section on the student homepage.</p>
+      </div>
+      <form id="specialForm" class="special-form">
+        <label>Special item
+          <select id="specialFood" required></select>
+        </label>
+        <label class="special-check"><input type="checkbox" id="specialEnabled"> <span>Show as Today's
+            Special</span></label>
+        <button class="add" type="submit">Update Special</button>
+      </form>
+      <div id="specialPreview" class="special-preview"></div>
+    </section>
+    <div id="stats" class="admin-stats"></div>
+    <div class="admin-tabs"><button data-tab="orders" class="selected">Orders</button><button data-tab="food">Food
+        Management</button><button data-tab="analytics">Analytics</button></div>
+    <section id="ordersTab" class="admin-box"></section>
+    <section id="foodTab" class="admin-box hidden"></section>
+    <section id="analyticsTab" class="admin-box hidden"></section>
+  </main>
+  <script>
+    const KEY = "bitehub_demo_v3"; const fallback = [["Plain Dosa", "Dosa", 40, "plain-dosa.jpg"], ["Masala Dosa", "Dosa", 50, "masala-dosa.jpg"], ["Cheese Dosa", "Dosa", 60, "cheese-dosa.jpg"], ["Ghee Roast", "Dosa", 70, "ghee-roast.jpg"], ["Plain Idli", "Idli", 25, "plain-idli.jpg"], ["Mini Idli", "Idli", 30, "mini-idli.jpg"], ["Medu Vada", "Vada", 25, "medu-vada.jpg"], ["Sambar Vada", "Vada", 30, "sambar-vada.jpg"], ["Onion Uttapam", "Uttapam", 45, "onion-uttapam.jpg"], ["Vegetable Uttapam", "Uttapam", 50, "vegetable-uttapam.jpg"], ["Cheese Uttapam", "Uttapam", 60, "cheese-uttapam.jpg"], ["Puttu & Kadala Curry", "Traditional", 40, "puttu-kadala.jpg"], ["Appam & Stew", "Traditional", 50, "appam-stew.jpg"], ["Poori Masala", "Traditional", 45, "poori-masala.jpg"], ["South Indian Meals", "Meals", 70, "south-indian-meals.jpg"], ["Lemon Rice", "Meals", 40, "lemon-rice.jpg"], ["Curd Rice", "Meals", 40, "curd-rice.jpg"], ["Tomato Rice", "Meals", 40, "tomato-rice.jpg"], ["Upma", "Breakfast", 30, "upma.jpg"], ["Tea", "Drinks", 15, "tea.svg"], ["Filter Coffee", "Drinks", 25, "filter-coffee.svg"]];
+    function seed() { 
+      return { 
+        user: null, 
+        users: [
+          { id: 1, name: "System Admin", email: "admin@bitehub.local", password: "admin123", role: "admin" },
+          { id: 2, name: "Demo Faculty", email: "faculty@bitehub.local", password: "faculty123", role: "faculty" },
+          { id: 3, name: "Demo Student", email: "student@bitehub.local", password: "student123", role: "student" }
+        ],
+        wallet: 350, 
+        foods: fallback.map((x, i) => ({ id: i + 1, name: x[0], category: x[1], price: x[2], image: x[3], available: true, rating: "4.5", votes: 60 })), 
+        cart: [], 
+        orders: [], 
+        transactions: [], 
+        favorites: [], 
+        timetable: [], 
+        groups: [], 
+        settings: { notify: true, dark: true, saveNotes: false }, 
+        canteen: { name: "College Canteen", open: true }, 
+        special: { foodId: 2, enabled: true } 
+      } 
+    }
+    function load() { try { const d = JSON.parse(localStorage.getItem(KEY)); if (!d || !d.users) return seed(); return d; } catch { return seed() } }
+    let db = load();
+    // Keep the admin panel in sync with the shared BiteHub theme preference.
+    function applyAdminTheme() {
+      document.body.classList.toggle("dark-theme", Boolean(db.settings && db.settings.dark));
+    }
+    if (db.settings && !db.settings.themeInitialized) {
+      db.settings.dark = true;
+      db.settings.themeInitialized = true;
+      localStorage.setItem(KEY, JSON.stringify(db));
+    }
+    applyAdminTheme();
+    window.addEventListener("storage", event => {
+      if (event.key === KEY && event.newValue) {
+        try { db = JSON.parse(event.newValue); applyAdminTheme(); render(); } catch (_) {}
+      }
+    });
+    // Admin auth guard
+    if (!db.user || db.user.role !== 'admin') {
+      alert('Admin access only. Login as admin to continue.');
+      window.location.href = 'index.html#login';
+    }
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); const money = n => "₹" + Number(n || 0).toFixed(0);
+    function save() { localStorage.setItem(KEY, JSON.stringify(db)); render() }
+    function render() {
+      const revenue = db.orders.filter(o => o.status !== "Cancelled").reduce((s, o) => s + o.total, 0), pending = db.orders.filter(o => ["Pending", "Accepted", "Preparing"].includes(o.status)).length;
+      stats.innerHTML = `<div>Orders<strong>${db.orders.length}</strong></div><div>Pending<strong>${pending}</strong></div><div>Revenue<strong>${money(revenue)}</strong></div><div>Food Items<strong>${db.foods.length}</strong></div>`;
+      ordersTab.innerHTML = "<h2>Live Orders</h2>" + (db.orders.map(o => `<div class="admin-row"><span><b>#BH${String(o.id).padStart(4, "0")} · ${esc(o.items.map(i => i.name).join(", "))}</b><small>${money(o.total)} · ${esc(o.status)}</small></span><select data-status="${o.id}">${["Pending", "Accepted", "Preparing", "Ready for Pickup", "Completed", "Cancelled"].map(s => `<option ${s === o.status ? "selected" : ""}>${s}</option>`).join("")}</select></div>`).join("") || "<p>No orders yet. Place an order from Student View.</p>");
+      foodTab.innerHTML = `<h2>Food Management</h2><form id="addFood" class="admin-form"><input id="fn" placeholder="Food name" required><input id="fc" placeholder="Category" required><input id="fp" type="number" min="1" placeholder="Price" required><input id="fi" placeholder="Image filename (optional)"><button class="add">Add Food</button></form>` + db.foods.map(f => `<div class="admin-row"><span><b>${esc(f.name)}</b><small>${esc(f.category)} · ${money(f.price)}</small></span><button data-toggle="${f.id}">${f.available ? "Available" : "Sold out"}</button><button data-edit="${f.id}">Edit</button><button data-delete="${f.id}">Delete</button></div>`).join("");
+      const completed = db.orders.filter(o => o.status === "Completed").length, avg = db.orders.length ? db.orders.reduce((s, o) => s + o.total, 0) / db.orders.length : 0;
+      analyticsTab.innerHTML = `<h2>Analytics</h2><p>All metrics are generated from local browser demo data.</p><div class="admin-stats"><div>Completed<strong>${completed}</strong></div><div>Average Order<strong>${money(avg)}</strong></div><div>Available Food<strong>${db.foods.filter(f => f.available).length}</strong></div><div>Cart Items<strong>${db.cart.reduce((s, x) => s + x.qty, 0)}</strong></div></div><h3>Food demand</h3>` + db.foods.slice(0, 10).map((f, i) => `<div class="bar"><span>${esc(f.name)}</span><div><i style="width:${35 + (i * 7) % 55}%"></i></div><b>${35 + (i * 7) % 55}% demo demand</b></div>`).join("");
+      renderSpecial();
+      // Faculty management
+      const facForm = document.getElementById('createFacultyForm');
+      const facList = document.getElementById('facultyList');
+      if (facForm) {
+        facForm.onsubmit = e => {
+          e.preventDefault();
+          if (!db.users) db.users = [];
+          const name = document.getElementById('facName').value.trim();
+          const email = document.getElementById('facEmail').value.trim().toLowerCase();
+          const pass = document.getElementById('facPass').value;
+          if (db.users.find(u => u.email === email)) { alert('User exists'); return; }
+          db.users.push({ id: Math.max(0,...db.users.map(u=>u.id||0))+1, name, email, password: pass, role: 'faculty' });
+          save();
+          facForm.reset();
+          alert('Faculty created');
+        };
+      }
+      if (facList) {
+        const facs = (db.users||[]).filter(u=>u.role==='faculty');
+        facList.innerHTML = facs.length ? facs.map(f=>`<div class="admin-row"><span><b>${esc(f.name)}</b><small>${esc(f.email)}</small></span></div>`).join('') : '<p>No faculty added yet.</p>';
+      }
+      document.querySelectorAll("[data-status]").forEach(x => x.onchange = () => { const o = db.orders.find(o => o.id == x.dataset.status); if (o) { o.status = x.value; save() } });
+      document.querySelectorAll("[data-toggle]").forEach(x => x.onclick = () => { const f = db.foods.find(f => f.id == x.dataset.toggle); if (f) { f.available = !f.available; save() } });
+      document.querySelectorAll("[data-delete]").forEach(x => x.onclick = () => { if (confirm("Delete this food item?")) { db.foods = db.foods.filter(f => f.id != x.dataset.delete); save() } });
+      document.querySelectorAll("[data-edit]").forEach(x => x.onclick = () => { const f = db.foods.find(f => f.id == x.dataset.edit); if (!f) return; const n = prompt("Food name", f.name), p = prompt("Price", f.price); if (n && Number(p) > 0) { f.name = n; f.price = Number(p); save() } });
+      const addFood = document.getElementById('addFood');
+      if (addFood) addFood.onsubmit = e => { e.preventDefault(); db.foods.push({ id: Math.max(0, ...db.foods.map(f => f.id)) + 1, name: document.getElementById('fn').value.trim(), category: document.getElementById('fc').value.trim(), price: Number(document.getElementById('fp').value), image: document.getElementById('fi').value.trim() || "upma.jpg", available: true, rating: "4.5", votes: 40 }); save(); e.target.reset() };
+    }
+    function renderSpecial() {
+      const select = document.getElementById("specialFood"), enabled = document.getElementById("specialEnabled"), preview = document.getElementById("specialPreview");
+      if (!select) return;
+      const sp = db.special || { foodId: db.foods[0]?.id || 1, enabled: true };
+      select.innerHTML = db.foods.map(f => `<option value="${f.id}" ${Number(f.id) === Number(sp.foodId) ? "selected" : ""}>${esc(f.name)} · ${money(f.price)}</option>`).join("");
+      enabled.checked = sp.enabled !== false;
+      const f = db.foods.find(x => x.id === Number(select.value));
+      preview.innerHTML = f ? `<img src="images/${esc(f.image || "upma.jpg")}" alt="${esc(f.name)}"><div><b>${esc(f.name)}</b><span>${money(f.price)} · ${esc(f.category)}</span><small>${enabled.checked ? "Visible on student homepage" : "Hidden from student homepage"}</small></div>` : `<span>No food items available.</span>`;
+      select.onchange = renderSpecial; enabled.onchange = renderSpecial;
+    }
+    document.getElementById("specialForm").onsubmit = e => {
+      e.preventDefault();
+      db.special = { foodId: Number(document.getElementById("specialFood").value), enabled: document.getElementById("specialEnabled").checked };
+      save();
+      renderSpecial();
+    };
+    renderSpecial();
+
+    document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { document.querySelectorAll("[data-tab]").forEach(x => x.classList.remove("selected")); b.classList.add("selected");["orders", "food", "analytics"].forEach(x => document.getElementById(x + "Tab").classList.toggle("hidden", x !== b.dataset.tab)) });
+    toggleCanteen.onclick = () => { db.canteen.open = !db.canteen.open; save(); toggleCanteen.textContent = db.canteen.open ? "Close Canteen" : "Open Canteen" }; toggleCanteen.textContent = db.canteen.open ? "Close Canteen" : "Open Canteen"; render();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BiteHub — Campus Canteen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="chatbot.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home"><span class="brand-icon">🍃</span><span><b>Bite<span>Hub</span></b><small>Campus Canteen</small></span></a>
+  <div class="search"><span>⌕</span><input id="searchInput" placeholder="Search for dosa, idli, meals..."></div>
+  <div class="top-actions">
+    <div class="location"><span>📍</span><div><b id="canteenName">College Canteen</b><small><i id="canteenDot"></i><span id="canteenState"> Open</span></small></div></div>
+    <button class="top-wallet" data-page="wallet">🪙 <b id="walletBalance">₹350</b><small>Wallet</small></button>
+    <button class="cart-top" data-page="cart">🛒 <em id="cartCount">0</em><small>Cart</small></button>
+    <button class="profile-top" data-page="profile"><span class="avatar">👤</span><b id="topName">Guest</b></button>
+  </div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+<nav id="nav">
+<a data-page="home">⌂ <span>Home</span></a>
+<a data-page="menu">🍴 <span>Menu</span></a>
+<a data-page="cart">🛒 <span>Cart</span><em id="sideCartCount">0</em></a>
+<a data-page="orders">▣ <span>My Orders</span></a>
+<a data-page="wallet">🪙 <span>Wallet</span></a>
+<a data-page="group">♧ <span>Group Orders</span></a>
+<a data-page="timetable">▦ <span>Timetable</span></a>
+<a data-page="favorites">♡ <span>Favourites</span></a>
+<a data-page="profile">♙ <span>Profile</span></a>
+<a data-page="settings">⚙ <span>Settings</span></a>
+  <a id="aiSidebarNav" class="ai-sidebar-link">🤖 <span>BiteBot AI</span><span class="ai-sparkle-badge">AI</span></a>
+  <a id="loginNav" data-page="login">↪ <span>Login</span></a>
+  <a href="admin.html">🛠 <span>Admin Panel</span></a>
+  <a href="faculty.html">🎓 <span>Faculty Panel</span></a>
+</nav>
+<div class="budget-card"><div class="money">💳</div><b>Budget Mode</b><p>Find meals within your daily budget.</p><button id="budgetOpen">Try Now</button></div>
+</aside>
+<main class="content" id="app"></main>
+</div>
+<div class="modal" id="modal"><div class="modal-card" id="modalBody"></div></div>
+<div id="toast" aria-live="polite"></div>
+<script src="app.js"></script>
+<script src="chatbot.js"></script>
+</body></html>

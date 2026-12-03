@@ -1,0 +1,967 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BiteHub — Faculty Portal</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ---------- Faculty portal layout ---------- */
+    .fac-topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 28px;position:sticky;top:0;z-index:20}
+    .fac-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+    .fac-brand .brand-icon{font-size:28px}
+    .fac-brand b{font-size:27px;line-height:24px;color:#20a84a}
+    .fac-brand b span{color:#ff6b00}
+    .fac-brand small{display:block;font-size:11px;color:#59677a}
+    .fac-top-actions{display:flex;align-items:center;gap:10px;font-size:13px}
+    .fac-chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:12px;color:var(--muted)}
+    .fac-chip b{color:var(--ink)}
+    .fac-layout{display:grid;grid-template-columns:235px minmax(0,1fr);min-height:calc(100vh - 72px)}
+    .fac-sidebar{background:#fff;border-right:1px solid var(--line);padding:20px 12px;display:flex;flex-direction:column;gap:5px;position:sticky;top:72px;height:calc(100vh - 72px)}
+    .fac-sidebar .fac-logo{padding:8px 12px 16px;font-weight:900;font-size:16px;color:#138d3e}
+    .fac-sidebar button{display:flex;align-items:center;gap:9px;width:100%;border:0;background:transparent;color:var(--ink);text-align:left;padding:11px 13px;border-radius:9px;font-size:14px;font-weight:600}
+    .fac-sidebar button:hover{background:#f2f5f8}
+    .fac-sidebar button.active{background:#e8f7ec;color:#127c37}
+    .fac-sidebar .fac-side-note{margin-top:auto;border-top:1px solid var(--line);padding:14px 13px 4px;font-size:12px;color:var(--muted);line-height:1.5}
+    .fac-sidebar a.fac-side-link{color:#16883e;font-weight:800;text-decoration:none;font-size:13px}
+    .fac-main{padding:30px 34px 50px;min-width:0}
+    .fac-head{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:22px;flex-wrap:wrap}
+    .fac-head h1{font-size:34px;margin:0 0 4px;letter-spacing:-.8px}
+    .fac-head p{margin:0;color:#526174}
+    .fac-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+    .fac-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+    .fac-card h3{margin:0 0 6px;font-size:16px}
+    .fac-card p{margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.5}
+    .fac-stat{font-size:30px;font-weight:900;line-height:1;margin-bottom:6px}
+    .fac-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:#19a84a;color:#fff;font-weight:800;border-radius:8px;padding:10px 14px;font-size:13px;cursor:pointer}
+    .fac-btn.light{background:#eff9f1;color:#167b39;border:1px solid #cfe3d4}
+    .fac-btn.ghost{background:#fff;color:#c93636;border:1px solid #f0caca}
+    .fac-btn:disabled{opacity:.45;cursor:not-allowed}
+    .fac-cart-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:18px;flex-wrap:wrap}
+    .fac-cart-bar b{font-size:15px}
+    .fac-cart-bar small{color:var(--muted);display:block;font-size:11px}
+    .fac-empty{text-align:center;background:#fff;border:1px dashed #d5dce4;border-radius:15px;padding:45px 20px;color:#667085}
+    .fac-empty .fac-empty-icon{font-size:42px}
+    .fac-empty h2{margin:8px 0 16px;color:var(--ink)}
+    .fac-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+    .fac-form label{font-size:12px;font-weight:800;color:#475467}
+    .fac-form input,.fac-form select,.fac-form textarea{width:100%;border:1px solid #dce2e8;border-radius:8px;padding:11px;margin-top:6px;background:#fff;font-size:14px}
+    .fac-form .fac-field-wide{grid-column:1/-1}
+    .fac-form textarea{min-height:70px;resize:vertical}
+    .fac-gate{max-width:440px;margin:40px auto;text-align:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px 30px;box-shadow:0 20px 50px #17203312}
+    .fac-gate .fac-gate-icon{font-size:46px}
+    .fac-gate h1{margin:12px 0 6px;font-size:30px}
+    .fac-gate p{color:var(--muted);line-height:1.6}
+    .fac-gate a{color:#16883e;font-weight:800}
+    .fac-note{background:#f6f8fa;border-radius:10px;padding:4px 12px;font-size:12px;color:var(--muted)}
+    .fac-list{display:grid;gap:12px}
+    .fac-order-items{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+    .fac-order-items span{background:#f6f8fa;border-radius:7px;padding:6px 9px;font-size:11px}
+    .fac-profile{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+    .fac-avatar{width:64px;height:64px;border-radius:50%;background:#eaf7ee;display:grid;place-items:center;font-size:30px}
+    .fac-transaction{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 15px;font-size:13px}
+    .fac-amount.credit{color:#17823a;font-weight:900}
+    .fac-amount.debit{color:#c93636;font-weight:900}
+    .fac-panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px}
+    .fac-settings{display:flex;align-items:center;gap:10px;padding:10px 0;font-size:14px}
+    @media(max-width:900px){.fac-layout{display:block}.fac-sidebar{display:none}.fac-main{padding:20px 14px 40px}.fac-topbar{padding:0 14px}.fac-top-actions .fac-chip{display:none}.fac-form{grid-template-columns:1fr}.food-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:520px){.fac-head h1{font-size:27px}.food-grid{grid-template-columns:1fr 1fr}}
+    .dark-theme .fac-topbar,.dark-theme .fac-sidebar,.dark-theme .fac-card,.dark-theme .fac-cart-bar,.dark-theme .fac-panel,.dark-theme .fac-transaction,.dark-theme .fac-gate,.dark-theme .fac-empty{background:#171e24;color:#eef2f5;border-color:#29323a}
+    .dark-theme .fac-sidebar button{color:#eef2f5}
+    .dark-theme .fac-sidebar button:hover{background:#1e262e}
+    .dark-theme .fac-sidebar button.active{background:#12301c;color:#5fd886}
+    .dark-theme .fac-form input,.dark-theme .fac-form select,.dark-theme .fac-form textarea{background:#10151a;color:#eef2f5;border-color:#39434d}
+    .dark-theme .fac-chip{background:#171e24;border-color:#29323a}
+    .dark-theme .fac-note,.dark-theme .fac-order-items span,.dark-theme .fac-avatar{background:#10151a}
+  </style>
+</head>
+
+<body>
+  <header class="fac-topbar">
+    <a class="fac-brand" href="index.html">
+      <span class="brand-icon">🍛</span>
+      <span><b>Bite<span>Hub</span></b><small>Faculty Portal</small></span>
+    </a>
+    <div class="fac-top-actions">
+      <span class="fac-chip">🪙 <b id="facWallet">₹0</b> Wallet</span>
+      <span class="fac-chip">🛒 <b id="facCart">0</b> Cart</span>
+      <a class="admin-link" href="index.html">Back to App</a>
+    </div>
+  </header>
+
+  <div class="fac-layout">
+    <aside class="fac-sidebar">
+      <div class="fac-logo">🎓 Faculty Menu</div>
+      <button data-view="dashboard">🏠 Dashboard</button>
+      <button data-view="menu">🍴 Menu</button>
+      <button data-view="orders">📦 My Orders</button>
+      <button data-view="preorder">🕐 Pre-Order</button>
+      <button data-view="favourites">⭐ Favourites</button>
+      <button data-view="payments">💳 Payments</button>
+      <button data-view="profile">👤 Profile</button>
+      <div class="fac-side-note">
+        Signed in as<br>
+        <b id="facSideName">Guest</b><br>
+        <a class="fac-side-link" href="index.html">👨‍🎓 Student View →</a>
+      </div>
+    </aside>
+
+    <main class="fac-main">
+      <div id="facultyGate" hidden></div>
+      <div id="facultyView"></div>
+    </main>
+  </div>
+
+  <div id="toast" aria-live="polite"></div>
+
+  <script>
+    "use strict";
+
+    /* =========================================================
+       BITEHUB — FACULTY PORTAL
+       Shares the same localStorage database as index.html/admin.html.
+       ========================================================= */
+
+    const KEY = "bitehub_demo_v3";
+
+    const fallbackFoods = [
+      ["Plain Dosa", "Dosa", 40, "plain-dosa.jpg"],
+      ["Masala Dosa", "Dosa", 50, "masala-dosa.jpg"],
+      ["Cheese Dosa", "Dosa", 60, "cheese-dosa.jpg"],
+      ["Ghee Roast", "Dosa", 70, "ghee-roast.jpg"],
+      ["Plain Idli", "Idli", 25, "plain-idli.jpg"],
+      ["Mini Idli", "Idli", 30, "mini-idli.jpg"],
+      ["Medu Vada", "Vada", 25, "medu-vada.jpg"],
+      ["Sambar Vada", "Vada", 30, "sambar-vada.jpg"],
+      ["Onion Uttapam", "Uttapam", 45, "onion-uttapam.jpg"],
+      ["Vegetable Uttapam", "Uttapam", 50, "vegetable-uttapam.jpg"],
+      ["Cheese Uttapam", "Uttapam", 60, "cheese-uttapam.jpg"],
+      ["Puttu & Kadala Curry", "Traditional", 40, "puttu-kadala.jpg"],
+      ["Appam & Stew", "Traditional", 50, "appam-stew.jpg"],
+      ["Poori Masala", "Traditional", 45, "poori-masala.jpg"],
+      ["South Indian Meals", "Meals", 70, "south-indian-meals.jpg"],
+      ["Lemon Rice", "Meals", 40, "lemon-rice.jpg"],
+      ["Curd Rice", "Meals", 40, "curd-rice.jpg"],
+      ["Tomato Rice", "Meals", 40, "tomato-rice.jpg"],
+      ["Upma", "Breakfast", 30, "upma.jpg"],
+      ["Tea", "Drinks", 15, "Tea.jpg"],
+      ["Filter Coffee", "Drinks", 25, "filter-coffee.webp"]
+    ].map((item, index) => ({
+      id: index + 1,
+      name: item[0],
+      category: item[1],
+      price: item[2],
+      image: item[3],
+      available: true,
+      rating: (4.2 + (index % 5) * 0.1).toFixed(1),
+      votes: 60 + index * 9
+    }));
+
+    const defaultUsers = [
+      { id: 1, name: "System Admin", email: "admin@bitehub.local", password: "admin123", role: "admin" },
+      { id: 2, name: "Demo Faculty", email: "faculty@bitehub.local", password: "faculty123", role: "faculty" },
+      { id: 3, name: "Demo Student", email: "student@bitehub.local", password: "student123", role: "student" }
+    ];
+
+    const STEPS = ["Pending", "Accepted", "Preparing", "Ready for Pickup", "Completed"];
+
+    function seedDB() {
+      return {
+        user: null,
+        users: JSON.parse(JSON.stringify(defaultUsers)),
+        wallet: 350,
+        foods: JSON.parse(JSON.stringify(fallbackFoods)),
+        cart: [],
+        orders: [],
+        preOrders: [],
+        transactions: [{
+          id: 1,
+          type: "credit",
+          amount: 350,
+          note: "Demo wallet balance",
+          date: "Today"
+        }],
+        favorites: [],
+        timetable: [],
+        groups: [],
+        settings: { notify: true, dark: true, saveNotes: false },
+        canteen: { name: "College Canteen", open: true },
+        special: { foodId: 2, enabled: true }
+      };
+    }
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(KEY);
+
+        if (!raw) {
+          return seedDB();
+        }
+
+        const base = seedDB();
+        const parsed = JSON.parse(raw);
+        const merged = Object.assign(base, parsed);
+
+        if (!Array.isArray(merged.foods) || !merged.foods.length) {
+          merged.foods = base.foods;
+        }
+
+        if (!Array.isArray(merged.users)) {
+          merged.users = base.users;
+        } else {
+          defaultUsers.forEach((def) => {
+            if (!merged.users.find((u) => u.email === def.email)) {
+              merged.users.push(JSON.parse(JSON.stringify(def)));
+            }
+          });
+        }
+
+        if (!Array.isArray(merged.cart)) merged.cart = [];
+        if (!Array.isArray(merged.orders)) merged.orders = [];
+        if (!Array.isArray(merged.preOrders)) merged.preOrders = [];
+        if (!Array.isArray(merged.favorites)) merged.favorites = [];
+        if (!Array.isArray(merged.transactions)) merged.transactions = base.transactions;
+        if (!merged.settings) merged.settings = base.settings;
+        if (!merged.canteen) merged.canteen = base.canteen;
+        if (typeof merged.wallet !== "number") merged.wallet = 350;
+
+        return merged;
+      } catch (error) {
+        console.warn("BiteHub faculty: unable to read saved data", error);
+        return seedDB();
+      }
+    }
+
+    let db = loadDB();
+    let view = location.hash.slice(1) || "dashboard";
+
+    /* =========================================================
+       HELPERS
+       ========================================================= */
+
+    function persist() {
+      try {
+        localStorage.setItem(KEY, JSON.stringify(db));
+      } catch (error) {
+        console.warn("BiteHub faculty: unable to save data", error);
+      }
+    }
+
+    function esc(value) {
+      return String(value == null ? "" : value).replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[char]);
+    }
+
+    function money(value) {
+      return "₹" + Number(value || 0).toFixed(0);
+    }
+
+    function nextId(list) {
+      if (!Array.isArray(list) || !list.length) return 1;
+      return Math.max(...list.map((item) => Number(item.id) || 0)) + 1;
+    }
+
+    function count() {
+      return db.cart.reduce((sum, item) => sum + Number(item.qty || 0), 0);
+    }
+
+    function total() {
+      return db.cart.reduce((sum, item) => sum + Number(item.price || 0) * Number(item.qty || 0), 0);
+    }
+
+    function toast(message) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+
+      el.textContent = message;
+      el.style.display = "block";
+
+      clearTimeout(window._facToast);
+      window._facToast = setTimeout(() => {
+        el.style.display = "none";
+      }, 1900);
+    }
+
+    function todayISO() {
+      const now = new Date();
+      const month = String(now.getMonth() + 1).padStart(2, "0");
+      const day = String(now.getDate()).padStart(2, "0");
+      return now.getFullYear() + "-" + month + "-" + day;
+    }
+
+    function stepClass(status, step) {
+      if (status === "Cancelled") return "";
+      const order = STEPS.indexOf(status);
+      return STEPS.indexOf(step) <= order ? "done" : "";
+    }
+
+    /* =========================================================
+       AUTH
+       ========================================================= */
+
+    function isFaculty() {
+      return Boolean(db.user && (db.user.role === "faculty" || db.user.role === "admin"));
+    }
+
+    function demoLogin() {
+      let user = (db.users || []).find((u) => u.role === "faculty");
+
+      if (!user) {
+        user = { id: nextId(db.users), name: "Demo Faculty", email: "faculty@bitehub.local", password: "faculty123", role: "faculty" };
+        db.users.push(user);
+      }
+
+      db.user = { id: user.id, name: user.name, email: user.email, role: user.role };
+      persist();
+      render();
+      toast("Signed in as " + user.name);
+    }
+
+    function logout() {
+      db.user = null;
+      persist();
+      view = "dashboard";
+      try {
+        if (location.hash) history.replaceState(null, "", location.pathname);
+      } catch (error) {
+        /* ignore — some file:// contexts disallow history changes */
+      }
+      render();
+      toast("Logged out");
+    }
+
+    /* =========================================================
+       NAVIGATION
+       ========================================================= */
+
+    function setView(next) {
+      view = next;
+
+      if (location.hash.slice(1) !== next) {
+        location.hash = next;
+      } else {
+        render();
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Backwards-compatible names from the original faculty.html markup.
+    function showFacultyHome() { setView("dashboard"); }
+    function showFacultyMenu() { setView("menu"); }
+    function showFacultyOrders() { setView("orders"); }
+    function showPreOrder() { setView("preorder"); }
+    function showFavourites() { setView("favourites"); }
+    function showPayments() { setView("payments"); }
+    function showFacultyProfile() { setView("profile"); }
+    function showStudent() { window.location.href = "index.html"; }
+
+    /* =========================================================
+       RENDERING
+       ========================================================= */
+
+    function render() {
+      if (db.settings && !db.settings.themeInitialized) {
+        db.settings.dark = true;
+        db.settings.themeInitialized = true;
+        localStorage.setItem(KEY, JSON.stringify(db));
+      }
+      document.body.classList.toggle("dark-theme", Boolean(db.settings && db.settings.dark));
+
+      const gate = document.getElementById("facultyGate");
+      const app = document.getElementById("facultyView");
+
+      if (!gate || !app) return;
+
+      if (!isFaculty()) {
+        gate.hidden = false;
+        app.hidden = true;
+        gate.innerHTML = gateView();
+        updateChrome();
+        return;
+      }
+
+      gate.hidden = true;
+      app.hidden = false;
+
+      const views = {
+        dashboard: dashboardView,
+        menu: menuView,
+        orders: ordersView,
+        preorder: preorderView,
+        favourites: favouritesView,
+        payments: paymentsView,
+        profile: profileView
+      };
+
+      app.innerHTML = (views[view] || dashboardView)();
+
+      document.querySelectorAll(".fac-sidebar [data-view]").forEach((button) => {
+        button.classList.toggle("active", button.dataset.view === view);
+      });
+
+      updateChrome();
+    }
+
+    function updateChrome() {
+      const wallet = document.getElementById("facWallet");
+      const cart = document.getElementById("facCart");
+      const sideName = document.getElementById("facSideName");
+
+      if (wallet) wallet.textContent = money(db.wallet);
+      if (cart) cart.textContent = count();
+      if (sideName) sideName.textContent = db.user ? db.user.name : "Guest";
+    }
+
+    function head(title, subtitle, actions) {
+      return '<div class="fac-head"><div><p class="eyebrow">BITEHUB FACULTY</p>' +
+        "<h1>" + esc(title) + "</h1><p>" + esc(subtitle) + "</p></div>" +
+        (actions || "") + "</div>";
+    }
+
+    function emptyState(icon, title, text, action) {
+      return '<div class="fac-empty"><div class="fac-empty-icon">' + icon + "</div>" +
+        "<h2>" + esc(title) + "</h2><p>" + esc(text) + "</p>" + (action || "") + "</div>";
+    }
+
+    /* =========================================================
+       VIEWS
+       ========================================================= */
+
+    function dashboardView() {
+      const available = db.foods.filter((food) => food.available).length;
+      const activeOrders = db.orders.filter((order) => !["Completed", "Cancelled"].includes(order.status)).length;
+      const favourites = db.favorites.length;
+      const preOrders = db.preOrders.length;
+      const recent = db.orders.slice(0, 2);
+
+      return head(
+        "Faculty Dashboard",
+        "Welcome back, " + db.user.name + " 👋",
+        '<button class="fac-btn" data-view="menu">🍴 Order Food</button>'
+      ) +
+        '<div class="fac-grid">' +
+          card("🍴", "Today's Menu", available + " item(s) available", "Browse Menu", "menu") +
+          card("📦", "Active Orders", activeOrders + " in progress", "View Orders", "orders") +
+          card("🕐", "Pre-Orders", preOrders + " scheduled", "Pre-Order", "preorder") +
+          card("⭐", "Favourites", favourites + " saved", "View Favourites", "favourites") +
+        "</div>" +
+        (recent.length
+          ? '<h2 style="margin:28px 0 12px;font-size:18px">Recent orders</h2><div class="fac-list">' +
+            recent.map(orderCard).join("") + "</div>"
+          : "");
+    }
+
+    function card(icon, title, text, buttonText, target) {
+      return '<div class="fac-card"><h3>' + icon + " " + esc(title) + "</h3><p>" + esc(text) +
+        '</p><button class="fac-btn light" data-view="' + target + '">' + esc(buttonText) + "</button></div>";
+    }
+
+    function menuView() {
+      const items = db.foods.filter((food) => food.available);
+      const hasCart = db.cart.length > 0;
+
+      return head(
+        "Food Menu",
+        "Fresh from the canteen — order ahead and pick it up.",
+        '<span class="fac-note">' + items.length + " items available</span>"
+      ) +
+        '<div class="fac-cart-bar"><div><b>🛒 ' + count() + " item(s) in cart</b><small>" +
+        money(total()) + ' total · pay from your wallet</small></div><div style="display:flex;gap:8px;flex-wrap:wrap">' +
+        '<button class="fac-btn" id="placeOrder"' + (hasCart ? "" : " disabled") + ">Place Order</button>" +
+        '<button class="fac-btn light" id="clearCart"' + (hasCart ? "" : " disabled") + ">Clear Cart</button>" +
+        "</div></div>" +
+        '<div class="food-grid">' + items.map(foodCard).join("") + "</div>";
+    }
+
+    function foodCard(food) {
+      const cartItem = db.cart.find((item) => item.id === food.id);
+      const favourite = db.favorites.includes(food.id);
+
+      return '<article class="food-card">' +
+        '<div class="food-img"><img src="images/' + esc(food.image || "upma.jpg") + '" alt="' + esc(food.name) + '" onerror="this.onerror=null;this.src=\'images/upma.jpg\'">' +
+        '<button class="fav ' + (favourite ? "on" : "") + '" data-fav="' + food.id + '" aria-label="Favourite ' + esc(food.name) + '">♥</button></div>' +
+        '<div class="food-body"><h3>' + esc(food.name) + '</h3><div class="rating">★ ' + esc(food.rating || "4.5") +
+        " <span>(" + esc(food.votes || 60) + ")</span></div>" +
+        '<div class="price-row"><b>' + money(food.price) + "</b>" +
+        (cartItem
+          ? '<div class="qty"><button data-minus="' + food.id + '">−</button><span>' + cartItem.qty +
+            '</span><button data-plus="' + food.id + '">+</button></div>'
+          : '<button class="add" data-add="' + food.id + '">Add</button>') +
+        "</div></div></article>";
+    }
+
+    function ordersView() {
+      if (!db.orders.length) {
+        return head("My Orders", "Track every BiteHub order.") +
+          emptyState("📦", "No orders yet", "Your placed orders will appear here.", '<button class="fac-btn" data-view="menu">Start Ordering</button>');
+      }
+
+      return head("My Orders", "Track every BiteHub order.") +
+        '<div class="fac-list">' + db.orders.map(orderCard).join("") + "</div>";
+    }
+
+    function orderCard(order) {
+      const finished = ["Completed", "Cancelled"].includes(order.status);
+
+      return '<article class="order-card">' +
+        '<div class="order-head"><b>#BH' + String(order.id).padStart(4, "0") + "</b>" +
+        '<span class="status">' + esc(order.status) + "</span></div>" +
+        "<p>" + esc(order.created_at) + "</p>" +
+        '<div class="fac-order-items">' + order.items.map((item) =>
+          "<span>" + esc(item.name) + " × " + esc(item.quantity) + "</span>").join("") + "</div>" +
+        '<div class="order-foot"><b>' + money(order.total) + "</b><small>Pickup: " + esc(order.pickup_time) + "</small></div>" +
+        '<div class="steps">' + STEPS.map((step) =>
+          '<span class="' + stepClass(order.status, step) + '">' + step + "</span>").join("") + "</div>" +
+        '<div class="order-actions">' +
+        '<button class="secondary" data-repeat="' + order.id + '">Order Again</button>' +
+        '<button class="secondary danger" data-cancel="' + order.id + '"' + (finished ? " disabled" : "") + ">Cancel</button>" +
+        "</div></article>";
+    }
+
+    function preorderView() {
+      const options = db.foods.filter((food) => food.available).map((food) =>
+        '<option value="' + food.id + '">' + esc(food.name) + " — " + money(food.price) + "</option>").join("");
+
+      const list = db.preOrders;
+
+      return head("Pre-Order", "Schedule your meal and pick it up at your chosen time.") +
+        '<div class="fac-panel" style="margin-bottom:18px"><form id="preOrderForm" class="fac-form">' +
+        '<label>Food item<select id="preFood" required>' + options + "</select></label>" +
+        '<label>Quantity<input id="preQty" type="number" min="1" max="10" value="1" required></label>' +
+        '<label>Date<input id="preDate" type="date" min="' + todayISO() + '" value="' + todayISO() + '" required></label>' +
+        '<label>Pickup time<input id="preTime" type="time" value="12:30" required></label>' +
+        '<label class="fac-field-wide">Note<textarea id="preNote" placeholder="Optional note for the canteen"></textarea></label>' +
+        '<div class="fac-field-wide"><button class="fac-btn" type="submit">Schedule Pre-Order</button></div>' +
+        "</form></div>" +
+        '<h2 style="margin:22px 0 12px;font-size:18px">Scheduled pre-orders</h2>' +
+        (list.length
+          ? '<div class="fac-list">' + list.map(preorderCard).join("") + "</div>"
+          : emptyState("🕐", "No pre-orders yet", "Use the form above to schedule your first pre-order."));
+    }
+
+    function preorderCard(pre) {
+      return '<div class="fac-transaction"><div><b>' + esc(pre.name) + " × " + esc(pre.qty) + "</b>" +
+        '<div style="color:#667085;font-size:12px">' + esc(pre.date) + " at " + esc(pre.time) +
+        (pre.note ? " · " + esc(pre.note) : "") + "</div></div>" +
+        '<div style="display:flex;align-items:center;gap:10px"><b>' + money(Number(pre.price) * Number(pre.qty)) +
+        '</b><button class="fac-btn ghost" data-remove-pre="' + pre.id + '">Cancel</button></div></div>';
+    }
+
+    function favouritesView() {
+      const foods = db.foods.filter((food) => db.favorites.includes(food.id));
+
+      if (!foods.length) {
+        return head("Favourites", "Your favourite foods, saved for later.") +
+          emptyState("⭐", "No favourites yet", "Tap the heart on any menu item to save it here.", '<button class="fac-btn" data-view="menu">Browse Menu</button>');
+      }
+
+      return head("Favourites", "Your favourite foods, saved for later.") +
+        '<div class="food-grid">' + foods.map(foodCard).join("") + "</div>";
+    }
+
+    function paymentsView() {
+      const transactions = db.transactions.slice().reverse();
+      const spent = db.transactions
+        .filter((transaction) => transaction.type === "debit")
+        .reduce((sum, transaction) => sum + Number(transaction.amount || 0), 0);
+
+      return head("Payments", "Wallet balance, recharges and spending.") +
+        '<div class="fac-grid" style="margin-bottom:22px">' +
+        '<div class="fac-card"><p class="eyebrow">WALLET BALANCE</p><div class="fac-stat">' + money(db.wallet) +
+        '</div><p>Use your wallet at checkout.</p><button class="fac-btn" id="rechargeBtn">Recharge Wallet</button></div>' +
+        '<div class="fac-card"><p class="eyebrow">TOTAL SPENT</p><div class="fac-stat">' + money(spent) +
+        '</div><p>Across all demo orders.</p><button class="fac-btn light" data-view="menu">Order Food</button></div>' +
+        "</div>" +
+        '<h2 style="margin:0 0 12px;font-size:18px">Transaction history</h2>' +
+        (transactions.length
+          ? '<div class="fac-list">' + transactions.map((transaction) => {
+              const credit = transaction.type === "credit";
+              return '<div class="fac-transaction"><div><b>' + esc(transaction.note) + "</b>" +
+                '<div style="color:#667085;font-size:12px">' + esc(transaction.date) + "</div></div>" +
+                '<span class="fac-amount ' + (credit ? "credit" : "debit") + '">' +
+                (credit ? "+" : "−") + money(transaction.amount) + "</span></div>";
+            }).join("") + "</div>"
+          : emptyState("🧾", "No transactions", "Recharge your wallet to get started."));
+    }
+
+    function profileView() {
+      const dark = Boolean(db.settings && db.settings.dark);
+
+      return head("Profile", "Your faculty account and demo data.") +
+        '<div class="fac-panel">' +
+        '<div class="fac-profile"><div class="fac-avatar">👤</div><div><h2 style="margin:0 0 4px">' + esc(db.user.name) +
+        '</h2><p style="margin:0;color:#667085">' + esc(db.user.email) + '</p>' +
+        '<span class="fac-note" style="display:inline-block;margin-top:8px">' + esc(db.user.role) + "</span></div></div>" +
+        '<div class="profile-stats">' +
+        "<div><span>Wallet</span><b>" + money(db.wallet) + "</b></div>" +
+        "<div><span>Orders</span><b>" + db.orders.length + "</b></div>" +
+        "<div><span>Favourites</span><b>" + db.favorites.length + "</b></div>" +
+        "</div>" +
+        '<div class="fac-settings"><label><input type="checkbox" id="facDark"' + (dark ? " checked" : "") + "> Dark mode</label></div>" +
+        '<div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">' +
+        '<a class="fac-btn light" href="index.html" style="text-decoration:none">Back to main app</a>' +
+        '<button class="fac-btn ghost" id="logoutBtn">Logout</button>' +
+        "</div></div>";
+    }
+
+    function gateView() {
+      return '<div class="fac-gate">' +
+        '<div class="fac-gate-icon">🎓</div>' +
+        "<h1>Faculty access</h1>" +
+        "<p>This page is for faculty accounts. Sign in with the demo faculty account, or use the main app login.</p>" +
+        '<button class="fac-btn" id="demoFacultyLogin">Continue as Demo Faculty</button>' +
+        '<p style="margin-bottom:0"><a href="index.html#login">Go to main login →</a></p>' +
+        "</div>";
+    }
+
+    /* =========================================================
+       ACTIONS
+       ========================================================= */
+
+    function addToCart(id) {
+      if (db.canteen && db.canteen.open === false) {
+        toast("Canteen is closed");
+        return;
+      }
+
+      const food = db.foods.find((item) => item.id === id);
+      if (!food) return;
+
+      const existing = db.cart.find((item) => item.id === id);
+
+      if (existing) {
+        existing.qty = Number(existing.qty || 0) + 1;
+      } else {
+        db.cart.push({
+          id: food.id,
+          name: food.name,
+          price: food.price,
+          image: food.image,
+          qty: 1
+        });
+      }
+
+      persist();
+      render();
+      toast(food.name + " added");
+    }
+
+    function changeQty(id, difference) {
+      const item = db.cart.find((cartItem) => cartItem.id === id);
+      if (!item) return;
+
+      item.qty = Number(item.qty || 0) + difference;
+
+      if (item.qty <= 0) {
+        db.cart = db.cart.filter((cartItem) => cartItem.id !== id);
+      }
+
+      persist();
+      render();
+    }
+
+    function clearCart() {
+      if (!db.cart.length) {
+        toast("Cart is already empty");
+        return;
+      }
+
+      db.cart = [];
+      persist();
+      render();
+      toast("Cart cleared");
+    }
+
+    function toggleFavourite(id) {
+      const food = db.foods.find((item) => item.id === id);
+      if (!food) return;
+
+      if (db.favorites.includes(id)) {
+        db.favorites = db.favorites.filter((foodId) => foodId !== id);
+        toast(food.name + " removed from favourites");
+      } else {
+        db.favorites.push(id);
+        toast(food.name + " added to favourites");
+      }
+
+      persist();
+      render();
+    }
+
+    function placeOrder() {
+      if (!db.cart.length) {
+        toast("Your cart is empty");
+        return;
+      }
+
+      if (db.canteen && db.canteen.open === false) {
+        toast("Canteen is closed");
+        return;
+      }
+
+      const orderTotal = total();
+
+      if (Number(db.wallet || 0) < orderTotal) {
+        toast("Insufficient wallet balance");
+        setView("payments");
+        return;
+      }
+
+      const order = {
+        id: nextId(db.orders),
+        status: "Pending",
+        created_at: new Date().toLocaleString(),
+        items: db.cart.map((item) => ({
+          id: item.id,
+          name: item.name,
+          quantity: item.qty,
+          price: item.price
+        })),
+        total: orderTotal,
+        pickup_time: "Faculty pickup counter",
+        note: ""
+      };
+
+      db.wallet = Number(db.wallet || 0) - orderTotal;
+      db.orders.unshift(order);
+      db.transactions.push({
+        id: nextId(db.transactions),
+        type: "debit",
+        amount: orderTotal,
+        note: "Order #BH" + String(order.id).padStart(4, "0"),
+        date: new Date().toLocaleString()
+      });
+      db.cart = [];
+
+      persist();
+      toast("Order placed successfully");
+      setView("orders");
+    }
+
+    function cancelOrder(id) {
+      const order = db.orders.find((item) => item.id === id);
+      if (!order) return;
+
+      if (["Completed", "Cancelled"].includes(order.status)) {
+        toast("This order can no longer be cancelled");
+        return;
+      }
+
+      order.status = "Cancelled";
+      db.wallet = Number(db.wallet || 0) + Number(order.total || 0);
+      db.transactions.push({
+        id: nextId(db.transactions),
+        type: "credit",
+        amount: Number(order.total || 0),
+        note: "Refund for #BH" + String(order.id).padStart(4, "0"),
+        date: new Date().toLocaleString()
+      });
+
+      persist();
+      render();
+      toast("Order cancelled and refunded");
+    }
+
+    function repeatOrder(id) {
+      const order = db.orders.find((item) => item.id === id);
+      if (!order) return;
+
+      let added = 0;
+
+      order.items.forEach((orderItem) => {
+        const food = db.foods.find((item) => item.id === orderItem.id);
+        if (!food || !food.available) return;
+
+        const existing = db.cart.find((item) => item.id === food.id);
+
+        if (existing) {
+          existing.qty = Number(existing.qty || 0) + Number(orderItem.quantity || 1);
+        } else {
+          db.cart.push({
+            id: food.id,
+            name: food.name,
+            price: food.price,
+            image: food.image,
+            qty: Number(orderItem.quantity || 1)
+          });
+        }
+
+        added += 1;
+      });
+
+      persist();
+      setView("menu");
+
+      if (added) {
+        toast("Items added to cart");
+      } else {
+        toast("Those items are unavailable");
+      }
+    }
+
+    function schedulePreOrder() {
+      const foodId = Number(document.getElementById("preFood").value);
+      const qty = Math.max(1, Math.min(10, Number(document.getElementById("preQty").value) || 1));
+      const date = document.getElementById("preDate").value;
+      const time = document.getElementById("preTime").value;
+      const note = document.getElementById("preNote").value.trim();
+      const food = db.foods.find((item) => item.id === foodId);
+
+      if (!food) {
+        toast("Choose a food item");
+        return;
+      }
+
+      if (!date || !time) {
+        toast("Choose a date and pickup time");
+        return;
+      }
+
+      db.preOrders.push({
+        id: nextId(db.preOrders),
+        foodId: food.id,
+        name: food.name,
+        price: food.price,
+        qty,
+        date,
+        time,
+        note,
+        created_at: new Date().toLocaleString()
+      });
+
+      persist();
+      render();
+      toast("Pre-order scheduled");
+    }
+
+    function removePreOrder(id) {
+      db.preOrders = db.preOrders.filter((pre) => pre.id !== id);
+      persist();
+      render();
+      toast("Pre-order cancelled");
+    }
+
+    function recharge() {
+      const input = prompt("Enter recharge amount (₹1–₹10,000):", "200");
+      const value = Number(input);
+
+      if (!Number.isFinite(value) || value <= 0 || value > 10000) {
+        toast("Enter a valid amount");
+        return;
+      }
+
+      const amount = Math.round(value);
+      db.wallet = Number(db.wallet || 0) + amount;
+      db.transactions.push({
+        id: nextId(db.transactions),
+        type: "credit",
+        amount,
+        note: "Wallet recharge",
+        date: new Date().toLocaleString()
+      });
+
+      persist();
+      render();
+      toast("Wallet recharged");
+    }
+
+    /* =========================================================
+       EVENT BINDING
+       ========================================================= */
+
+    document.addEventListener("click", (event) => {
+      if (!isFaculty()) {
+        if (event.target.closest("#demoFacultyLogin")) {
+          demoLogin();
+        }
+        return;
+      }
+
+      const viewButton = event.target.closest("[data-view]");
+      if (viewButton) {
+        event.preventDefault();
+        setView(viewButton.dataset.view);
+        return;
+      }
+
+      const addButton = event.target.closest("[data-add]");
+      if (addButton) {
+        addToCart(Number(addButton.dataset.add));
+        return;
+      }
+
+      const plusButton = event.target.closest("[data-plus]");
+      if (plusButton) {
+        changeQty(Number(plusButton.dataset.plus), 1);
+        return;
+      }
+
+      const minusButton = event.target.closest("[data-minus]");
+      if (minusButton) {
+        changeQty(Number(minusButton.dataset.minus), -1);
+        return;
+      }
+
+      const favButton = event.target.closest("[data-fav]");
+      if (favButton) {
+        toggleFavourite(Number(favButton.dataset.fav));
+        return;
+      }
+
+      const cancelButton = event.target.closest("[data-cancel]");
+      if (cancelButton) {
+        cancelOrder(Number(cancelButton.dataset.cancel));
+        return;
+      }
+
+      const repeatButton = event.target.closest("[data-repeat]");
+      if (repeatButton) {
+        repeatOrder(Number(repeatButton.dataset.repeat));
+        return;
+      }
+
+      const removePreButton = event.target.closest("[data-remove-pre]");
+      if (removePreButton) {
+        removePreOrder(Number(removePreButton.dataset.removePre));
+        return;
+      }
+
+      if (event.target.closest("#placeOrder")) { placeOrder(); return; }
+      if (event.target.closest("#clearCart")) { clearCart(); return; }
+      if (event.target.closest("#rechargeBtn")) { recharge(); return; }
+      if (event.target.closest("#logoutBtn")) { logout(); return; }
+    });
+
+    document.addEventListener("submit", (event) => {
+      if (event.target.id === "preOrderForm") {
+        event.preventDefault();
+        schedulePreOrder();
+      }
+    });
+
+    document.addEventListener("change", (event) => {
+      if (event.target.id === "facDark") {
+        if (!db.settings) db.settings = {};
+        db.settings.dark = event.target.checked;
+        persist();
+        render();
+      }
+    });
+
+    window.addEventListener("hashchange", () => {
+      view = location.hash.slice(1) || "dashboard";
+      render();
+    });
+
+    render();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,1206 @@
+/* =========================================================
+   BITEBOT AI CHATBOT — MODERN PREMIUM STYLING
+   ========================================================= */
+
+:root {
+    --bb-primary: #10b981;
+    --bb-primary-dark: #059669;
+    --bb-primary-light: #ecfdf5;
+    --bb-accent: #ff6b00;
+    --bb-accent-light: #fff3ec;
+    --bb-ink: #172033;
+    --bb-muted: #64748b;
+    --bb-line: #e2e8f0;
+    --bb-bg: #ffffff;
+    --bb-card-bg: #f8fafc;
+    --bb-bubble-bot: #f1f5f9;
+    --bb-bubble-user: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    --bb-shadow: 0 20px 45px -10px rgba(16, 185, 129, 0.28), 0 12px 28px rgba(15, 23, 42, 0.12);
+    --bb-radius: 20px;
+}
+
+.dark-theme {
+    --bb-ink: #f1f5f9;
+    --bb-muted: #94a3b8;
+    --bb-line: #334155;
+    --bb-bg: #1e293b;
+    --bb-card-bg: #0f172a;
+    --bb-bubble-bot: #273549;
+    --bb-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.65), 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* =========================================================
+   SIDEBAR NAV ITEM
+   ========================================================= */
+.ai-sidebar-link {
+    cursor: pointer;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(255, 107, 0, 0.08) 100%);
+    border: 1px dashed rgba(16, 185, 129, 0.35);
+    margin: 4px 0;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ai-sidebar-link:hover {
+    background: linear-gradient(135deg, #ecfdf5 0%, #fff1e8 100%) !important;
+    border-color: var(--bb-primary) !important;
+    transform: translateX(3px);
+}
+
+.dark-theme .ai-sidebar-link {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(255, 107, 0, 0.15) 100%);
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+.dark-theme .ai-sidebar-link:hover {
+    background: #233143 !important;
+}
+
+.ai-sparkle-badge {
+    margin-left: auto;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #10b981 0%, #ff6b00 100%);
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+    animation: sparkle-glow 2.5s infinite ease-in-out;
+}
+
+@keyframes sparkle-glow {
+    0%, 100% { opacity: 0.9; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.08); box-shadow: 0 3px 12px rgba(255, 107, 0, 0.45); }
+}
+
+/* =========================================================
+   FLOATING LAUNCHER & TEASER
+   ========================================================= */
+.bitebot-launcher-wrap {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 120;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    font-family: inherit;
+    pointer-events: none;
+}
+
+.bitebot-launcher-wrap * {
+    pointer-events: auto;
+}
+
+/* Floating Teaser Callout */
+.bitebot-teaser {
+    background: var(--bb-bg);
+    color: var(--bb-ink);
+    border: 1px solid var(--bb-line);
+    padding: 10px 14px 10px 16px;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 290px;
+    font-size: 13px;
+    line-height: 1.35;
+    animation: teaser-slide-in 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transform-origin: bottom right;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.bitebot-teaser:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.16);
+}
+
+.bitebot-teaser-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    animation: teaser-bounce 2s infinite ease-in-out;
+}
+
+.bitebot-teaser-text b {
+    display: block;
+    color: var(--bb-primary);
+    font-size: 12px;
+}
+
+.bitebot-teaser-close {
+    border: 0;
+    background: transparent;
+    color: var(--bb-muted);
+    font-size: 16px;
+    cursor: pointer;
+    padding: 2px 4px;
+    line-height: 1;
+    border-radius: 4px;
+    transition: color 0.15s;
+}
+
+.bitebot-teaser-close:hover {
+    color: var(--bb-ink);
+}
+
+@keyframes teaser-slide-in {
+    from { opacity: 0; transform: translateY(12px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes teaser-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+
+/* Launcher Button */
+.bitebot-launcher-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px 10px 12px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #ffffff;
+    border: 0;
+    box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4), 0 4px 12px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+    position: relative;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    outline: none;
+}
+
+.bitebot-launcher-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(16, 185, 129, 0.5), 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.bitebot-launcher-btn:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+.bitebot-launcher-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(4px);
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    position: relative;
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.4);
+}
+
+.bitebot-pulse-ring {
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 2px solid rgba(16, 185, 129, 0.7);
+    animation: launcher-pulse 2.2s infinite ease-out;
+}
+
+@keyframes launcher-pulse {
+    0% { transform: scale(0.95); opacity: 0.9; }
+    50% { transform: scale(1.22); opacity: 0; }
+    100% { transform: scale(1.22); opacity: 0; }
+}
+
+.bitebot-launcher-label {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    line-height: 1.15;
+}
+
+.bitebot-launcher-label b {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+}
+
+.bitebot-launcher-label small {
+    font-size: 11px;
+    opacity: 0.9;
+    font-weight: 500;
+}
+
+.bitebot-launcher-unread {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #ff6b00;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    display: none;
+}
+
+/* =========================================================
+   CHAT WINDOW
+   ========================================================= */
+.bitebot-window {
+    position: fixed;
+    right: 24px;
+    bottom: 92px;
+    width: 410px;
+    max-width: calc(100vw - 32px);
+    height: 620px;
+    max-height: calc(100vh - 110px);
+    background: var(--bb-bg);
+    border: 1px solid var(--bb-line);
+    border-radius: var(--bb-radius);
+    box-shadow: var(--bb-shadow);
+    display: flex;
+    flex-direction: column;
+    z-index: 125;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(20px) scale(0.96);
+    transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    font-family: inherit;
+}
+
+.bitebot-window.bitebot-open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+}
+
+.bitebot-window.bitebot-expanded {
+    width: 520px;
+    height: calc(100vh - 110px);
+}
+
+/* Window Header */
+.bitebot-header {
+    padding: 14px 18px;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(5, 150, 105, 0.04) 100%);
+    border-bottom: 1px solid var(--bb-line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.bitebot-header-info {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.bitebot-header-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    color: #fff;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(16, 185, 129, 0.28);
+}
+
+.bitebot-online-dot {
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 10px;
+    height: 10px;
+    background: #10b981;
+    border: 2px solid var(--bb-bg);
+    border-radius: 50%;
+}
+
+.bitebot-header-text h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--bb-ink);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.bitebot-badge-tag {
+    font-size: 10px;
+    font-weight: 800;
+    background: #dcfce7;
+    color: #15803d;
+    padding: 2px 6px;
+    border-radius: 6px;
+    letter-spacing: 0.3px;
+}
+
+.dark-theme .bitebot-badge-tag {
+    background: #14532d;
+    color: #86efac;
+}
+
+.bitebot-header-text p {
+    margin: 2px 0 0;
+    font-size: 11px;
+    color: var(--bb-muted);
+}
+
+.bitebot-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.bitebot-icon-btn {
+    border: 0;
+    background: transparent;
+    color: var(--bb-muted);
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background 0.15s, color 0.15s;
+}
+
+.bitebot-icon-btn:hover {
+    background: rgba(100, 116, 139, 0.12);
+    color: var(--bb-ink);
+}
+
+.bitebot-icon-btn.active {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--bb-primary);
+}
+
+/* =========================================================
+   SETTINGS DRAWER / PANEL
+   ========================================================= */
+.bitebot-settings-panel {
+    background: var(--bb-card-bg);
+    border-bottom: 1px solid var(--bb-line);
+    padding: 14px 18px;
+    font-size: 12px;
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    animation: drawer-slide 0.2s ease-out;
+}
+
+.bitebot-settings-panel.open {
+    display: flex;
+}
+
+@keyframes drawer-slide {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.bitebot-settings-panel h4 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--bb-ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.bitebot-setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.bitebot-setting-row span {
+    color: var(--bb-muted);
+}
+
+.bitebot-key-input-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.bitebot-key-input-row input {
+    flex: 1;
+    font-size: 11px;
+    padding: 7px 10px;
+    border: 1px solid var(--bb-line);
+    border-radius: 7px;
+    background: var(--bb-bg);
+    color: var(--bb-ink);
+    outline: none;
+}
+
+.bitebot-key-input-row input:focus {
+    border-color: var(--bb-primary);
+}
+
+.bitebot-key-btn {
+    border: 0;
+    background: var(--bb-primary);
+    color: #fff;
+    padding: 7px 12px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* =========================================================
+   CHAT MESSAGES STREAM
+   ========================================================= */
+.bitebot-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    scroll-behavior: smooth;
+}
+
+.bitebot-messages::-webkit-scrollbar {
+    width: 6px;
+}
+
+.bitebot-messages::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.25);
+    border-radius: 10px;
+}
+
+/* Message Item */
+.bitebot-msg {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    animation: msg-fade-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    max-width: 90%;
+}
+
+@keyframes msg-fade-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.bitebot-msg-bot {
+    align-self: flex-start;
+}
+
+.bitebot-msg-user {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.bitebot-msg-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    flex-shrink: 0;
+    color: #fff;
+    margin-top: 2px;
+}
+
+.bitebot-msg-user .bitebot-msg-avatar {
+    background: #e2e8f0;
+    color: #334155;
+    font-size: 14px;
+}
+
+.dark-theme .bitebot-msg-user .bitebot-msg-avatar {
+    background: #334155;
+    color: #e2e8f0;
+}
+
+.bitebot-bubble-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.bitebot-msg-user .bitebot-bubble-wrap {
+    align-items: flex-end;
+}
+
+.bitebot-bubble {
+    padding: 11px 15px;
+    border-radius: 16px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    position: relative;
+    word-break: break-word;
+}
+
+.bitebot-msg-bot .bitebot-bubble {
+    background: var(--bb-bubble-bot);
+    color: var(--bb-ink);
+    border-top-left-radius: 4px;
+}
+
+.bitebot-msg-user .bitebot-bubble {
+    background: var(--bb-bubble-user);
+    color: #ffffff;
+    border-top-right-radius: 4px;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+}
+
+.bitebot-msg-time {
+    font-size: 10px;
+    color: var(--bb-muted);
+    padding: 0 4px;
+}
+
+/* =========================================================
+   RICH EMBEDDED CARDS (FOOD, CART, ORDERS, WALLET)
+   ========================================================= */
+
+/* Single Food Recommendation Card */
+.bitebot-food-card {
+    background: var(--bb-bg);
+    border: 1px solid var(--bb-line);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.bitebot-food-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.bitebot-food-card-top {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+}
+
+.bitebot-food-card-img {
+    width: 68px;
+    height: 68px;
+    border-radius: 8px;
+    object-fit: cover;
+    background: #e2e8f0;
+    flex-shrink: 0;
+}
+
+.bitebot-food-card-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.bitebot-food-card-details h4 {
+    margin: 0 0 3px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--bb-ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bitebot-food-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--bb-muted);
+    margin-bottom: 4px;
+}
+
+.bitebot-food-rating {
+    color: #eab308;
+    font-weight: 700;
+}
+
+.bitebot-food-price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 5px;
+}
+
+.bitebot-food-price {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--bb-primary-dark);
+}
+
+.dark-theme .bitebot-food-price {
+    color: #34d399;
+}
+
+.bitebot-add-btn {
+    border: 0;
+    background: var(--bb-primary);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 11px;
+    border-radius: 7px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.15s;
+}
+
+.bitebot-add-btn:hover {
+    background: var(--bb-primary-dark);
+    transform: scale(1.03);
+}
+
+.bitebot-add-btn.added {
+    background: #059669;
+}
+
+/* Horizontal Food Carousel in Chat */
+.bitebot-food-carousel {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 6px 2px 10px;
+    margin-top: 8px;
+    scroll-snap-type: x mandatory;
+}
+
+.bitebot-food-carousel::-webkit-scrollbar {
+    height: 4px;
+}
+
+.bitebot-food-carousel::-webkit-scrollbar-thumb {
+    background: var(--bb-line);
+    border-radius: 10px;
+}
+
+.bitebot-carousel-item {
+    flex: 0 0 160px;
+    scroll-snap-align: start;
+    background: var(--bb-bg);
+    border: 1px solid var(--bb-line);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+.bitebot-carousel-img {
+    width: 100%;
+    height: 90px;
+    object-fit: cover;
+}
+
+.bitebot-carousel-body {
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.bitebot-carousel-body h5 {
+    margin: 0 0 2px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bitebot-carousel-price {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--bb-primary);
+    margin: 4px 0 6px;
+}
+
+.bitebot-carousel-btn {
+    width: 100%;
+    border: 0;
+    background: var(--bb-primary);
+    color: #fff;
+    padding: 6px 0;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: auto;
+}
+
+/* Live Order Tracker Card */
+.bitebot-order-card {
+    background: var(--bb-bg);
+    border: 1px solid var(--bb-line);
+    border-radius: 14px;
+    padding: 12px;
+    margin-top: 8px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.bitebot-order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--bb-line);
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+}
+
+.bitebot-order-id {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--bb-ink);
+}
+
+.bitebot-status-tag {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #e0f2fe;
+    color: #0284c7;
+}
+
+.bitebot-status-tag.ready {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.bitebot-status-tag.completed {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.bitebot-steps {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    margin: 14px 4px 10px;
+}
+
+.bitebot-step-line {
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    right: 10px;
+    height: 2px;
+    background: var(--bb-line);
+    z-index: 1;
+    transform: translateY(-50%);
+}
+
+.bitebot-step-line-fill {
+    height: 100%;
+    background: #10b981;
+    transition: width 0.3s;
+}
+
+.bitebot-step-node {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--bb-bg);
+    border: 2px solid var(--bb-line);
+    color: var(--bb-muted);
+    font-size: 10px;
+    display: grid;
+    place-items: center;
+    z-index: 2;
+    font-weight: 700;
+}
+
+.bitebot-step-node.active {
+    border-color: #10b981;
+    background: #10b981;
+    color: #fff;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+.bitebot-step-node.done {
+    border-color: #10b981;
+    background: #10b981;
+    color: #fff;
+}
+
+.bitebot-order-items-list {
+    font-size: 11.5px;
+    color: var(--bb-muted);
+    margin: 8px 0;
+}
+
+.bitebot-order-cta-btn {
+    width: 100%;
+    border: 1px solid var(--bb-line);
+    background: var(--bb-card-bg);
+    color: var(--bb-ink);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+    transition: background 0.15s;
+}
+
+.bitebot-order-cta-btn:hover {
+    background: var(--bb-line);
+}
+
+/* Wallet Card */
+.bitebot-wallet-card {
+    background: linear-gradient(135deg, #0f766e 0%, #047857 100%);
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 14px;
+    margin-top: 8px;
+    box-shadow: 0 6px 18px rgba(4, 120, 87, 0.3);
+}
+
+.bitebot-wallet-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+.bitebot-wallet-bal {
+    font-size: 26px;
+    font-weight: 800;
+    margin: 6px 0 10px;
+    letter-spacing: -0.5px;
+}
+
+.bitebot-recharge-btns {
+    display: flex;
+    gap: 6px;
+}
+
+.bitebot-recharge-btn {
+    flex: 1;
+    border: 0;
+    background: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(4px);
+    color: #fff;
+    padding: 7px 0;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.bitebot-recharge-btn:hover {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+/* Cart Summary Card in Chat */
+.bitebot-cart-card {
+    background: var(--bb-bg);
+    border: 1px solid var(--bb-line);
+    border-radius: 14px;
+    padding: 12px;
+    margin-top: 8px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.bitebot-cart-card h4 {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--bb-ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.bitebot-cart-items-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 10px;
+    font-size: 12px;
+}
+
+.bitebot-cart-item-row {
+    display: flex;
+    justify-content: space-between;
+    color: var(--bb-muted);
+}
+
+.bitebot-cart-total-row {
+    border-top: 1px dashed var(--bb-line);
+    padding-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--bb-ink);
+}
+
+.bitebot-cart-action-btn {
+    width: 100%;
+    border: 0;
+    background: var(--bb-accent);
+    color: #fff;
+    padding: 8px 0;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: opacity 0.15s;
+}
+
+.bitebot-cart-action-btn:hover {
+    opacity: 0.9;
+}
+
+/* Typing Indicator */
+.bitebot-typing {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 16px;
+    background: var(--bb-bubble-bot);
+    border-radius: 16px;
+    border-top-left-radius: 4px;
+    width: fit-content;
+}
+
+.bitebot-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--bb-muted);
+    opacity: 0.6;
+    animation: typing-bounce 1.4s infinite ease-in-out;
+}
+
+.bitebot-dot:nth-child(2) { animation-delay: 0.2s; }
+.bitebot-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typing-bounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+    30% { transform: translateY(-5px); opacity: 1; }
+}
+
+/* =========================================================
+   SUGGESTION CHIPS
+   ========================================================= */
+.bitebot-chips-bar {
+    padding: 8px 14px;
+    background: var(--bb-card-bg);
+    border-top: 1px solid var(--bb-line);
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.bitebot-chips-bar::-webkit-scrollbar {
+    height: 3px;
+}
+
+.bitebot-chips-bar::-webkit-scrollbar-thumb {
+    background: var(--bb-line);
+    border-radius: 4px;
+}
+
+.bitebot-chip {
+    border: 1px solid var(--bb-line);
+    background: var(--bb-bg);
+    color: var(--bb-ink);
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+.bitebot-chip:hover {
+    border-color: var(--bb-primary);
+    background: var(--bb-primary-light);
+    color: var(--bb-primary-dark);
+    transform: translateY(-1px);
+}
+
+.dark-theme .bitebot-chip:hover {
+    background: #14532d;
+    color: #86efac;
+}
+
+/* =========================================================
+   INPUT BAR
+   ========================================================= */
+.bitebot-input-area {
+    padding: 10px 14px 12px;
+    background: var(--bb-bg);
+    border-top: 1px solid var(--bb-line);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.bitebot-input-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bb-card-bg);
+    border: 1.5px solid var(--bb-line);
+    border-radius: 12px;
+    padding: 4px 6px 4px 12px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.bitebot-input-box:focus-within {
+    border-color: var(--bb-primary);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+    background: var(--bb-bg);
+}
+
+.bitebot-input {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    color: var(--bb-ink);
+    font-size: 13px;
+    outline: none;
+    font-family: inherit;
+    padding: 6px 0;
+}
+
+.bitebot-input::placeholder {
+    color: var(--bb-muted);
+    font-size: 12.5px;
+}
+
+.bitebot-mic-btn {
+    border: 0;
+    background: transparent;
+    color: var(--bb-muted);
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.15s;
+}
+
+.bitebot-mic-btn:hover {
+    color: var(--bb-accent);
+}
+
+.bitebot-mic-btn.listening {
+    color: #ef4444;
+    animation: mic-pulse 1s infinite alternate;
+}
+
+@keyframes mic-pulse {
+    from { transform: scale(1); opacity: 0.8; }
+    to { transform: scale(1.2); opacity: 1; }
+}
+
+.bitebot-send-btn {
+    border: 0;
+    background: var(--bb-primary);
+    color: #ffffff;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    font-size: 15px;
+    transition: all 0.15s;
+    flex-shrink: 0;
+}
+
+.bitebot-send-btn:hover {
+    background: var(--bb-primary-dark);
+    transform: scale(1.04);
+}
+
+.bitebot-send-btn:disabled {
+    background: var(--bb-line);
+    color: var(--bb-muted);
+    cursor: not-allowed;
+    transform: none;
+}
+
+.bitebot-footer-hint {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--bb-muted);
+    padding: 0 4px;
+}
+
+.bitebot-footer-hint kbd {
+    background: var(--bb-card-bg);
+    border: 1px solid var(--bb-line);
+    border-radius: 4px;
+    padding: 1px 4px;
+    font-size: 9px;
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN (MOBILE / SMALL SCREEN)
+   ========================================================= */
+@media (max-width: 600px) {
+    .bitebot-window {
+        right: 0;
+        bottom: 0;
+        width: 100vw;
+        max-width: 100vw;
+        height: 100vh;
+        max-height: 100vh;
+        border-radius: 0;
+        border: 0;
+    }
+
+    .bitebot-launcher-wrap {
+        right: 16px;
+        bottom: 16px;
+    }
+
+    .bitebot-launcher-label small {
+        display: none;
+    }
+
+    .bitebot-teaser {
+        max-width: calc(100vw - 32px);
+    }
+}
